@@ -34,4 +34,11 @@ public abstract class Pokemon {
         return hpAtual;
     }
     
+    public void receberDano(int dano) {
+        this.hpAtual -= dano;
+        if (this.hpAtual < 0) {
+            this.hpAtual = 0;
+        }
+    }
+    
 }

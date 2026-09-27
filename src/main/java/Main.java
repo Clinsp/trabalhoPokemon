@@ -1,168 +1,225 @@
-
+import java.util.Random;
 import java.util.Scanner;
 
-
+/** Apresenta os menus e controla os turnos da batalha. */
 public class Main {
+    private static final int LIMITE_ITENS = 2;
 
+    /**
+     * Inicia uma batalha pelo console.
+     *
+     * @param args argumentos de linha de comando
+     */
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        
-        
-        System.out.println("==========GRANDE TORNEIO PUKÉMON UCSAL==========");
-        System.out.println("ESCOLHA O SEU");
-        System.out.println("[1]. BulbaSal (Planta)");
-        System.out.println("[2]. CharSal (Fogo)");
-        System.out.println("[3]. SquirtSal (Água)");
-        System.out.println("[4]. ChikoSal ()");
-        System.out.println("[5]. CyndaSal ()");
-        System.out.println("[6]. TotoSal ()");
-        int escolha = sc.nextInt();
-        
-        Pokemon meuPokemon = null;
-        switch (escolha) {
-            case 1: 
-                meuPokemon = new BulbaSal();
-                break;
-            case 2: 
-                meuPokemon = new CharSal();
-                break;
-            case 3:
-                meuPokemon = new SquirtSal();
-                break;
-            case 4:
-                meuPokemon = new ChikoSal();
-                break;
-            case 5:
-                meuPokemon = new CyndaSal();
-                break;
-            case 6:
-                meuPokemon = new TotoSal();
-                break;
-            default:
-                System.out.println("Opção inexistente.");              
+        final Scanner sc = new Scanner(System.in);
+        final Random rand = new Random();
+
+        System.out.println("\n===============================================");
+        System.out.println("        GRANDE TORNEIO PUKEMON UCSAL");
+        System.out.println("===============================================");
+        System.out.println(" Escolha seu Pokesal:");
+        System.out.println(" [1] BulbaSal  (Planta)");
+        System.out.println(" [2] CharSal   (Fogo)");
+        System.out.println(" [3] SquirtSal (Agua)");
+        System.out.println(" [4] ChikoSal  (Planta)");
+        System.out.println(" [5] CyndaSal  (Fogo)");
+        System.out.println(" [6] TotoSal   (Agua)");
+        System.out.println("===============================================");
+        System.out.print(" Sua escolha: ");
+
+        final int escolha = sc.nextInt();
+        final Pokemon meuPokemon = CriadorPokemon.criar(escolha);
+
+        if (meuPokemon == null) {
+            System.out.println("Opcao inexistente.");
+            sc.close();
+            return;
         }
-        System.out.print("Eu escolho você " + meuPokemon.nome);
+
+        final int escolhaAdversario = rand.nextInt(6) + 1;
+        final Pokemon oponente = CriadorPokemon.criar(escolhaAdversario);
+        meuPokemon.lado = "seu";
+        oponente.lado = "adversario";
+
+        System.out.println("\n===============================================");
+        System.out.println("                 SEU POKESAL");
+        System.out.println("===============================================");
         meuPokemon.ficha();
-        Pokemon oponente = new CharSal();
-        System.out.print("Seu oponente: ");
+        pausar();
+
+        System.out.println("\n===============================================");
+        System.out.println("                  OPONENTE");
+        System.out.println("===============================================");
         oponente.ficha();
-        
-        System.out.println("Escolha o local:");
-        System.out.println("[1]. Asfalto Quente");
-        System.out.println("[2]. Poça de Chuva");
-        System.out.println("[3]. Canteiro Central");
-        int escolhaTerreno = sc.nextInt();
-        
-        
+        pausar();
+
+        final int escolhaTerreno = rand.nextInt(3) + 1;
+        System.out.println("\n===============================================");
+        System.out.println("             LOCAL DA BATALHA");
+        System.out.println("===============================================");
+        System.out.print(" Terreno sorteado: ");
+
+        if (escolhaTerreno == 1) {
+            System.out.println("Asfalto Quente");
+        } else if (escolhaTerreno == 2) {
+            System.out.println("Poca de Chuva");
+        } else {
+            System.out.println("Canteiro Central");
+        }
+        pausar();
+
+        final Item pocaoHp = new Item("Pocao de HP", 20, 0);
+        final Item superPocaoHp = new Item("Super Pocao de HP", 50, 0);
+        final Item pocaoSpd = new Item("Bebida Energetica UCSal", 0, 10);
+        final Item curaQueimadura = new Item("Pomada de Queimadura", "QUEIMADO");
+        final Item antidoto = new Item("Antidoto", "ENVENENADO");
+        final Item curaParalisia = new Item("Desparalisante", "PARALISADO");
+        int itensUsadosJogador = 0;
+        int itensUsadosOponente = 0;
+        final int spdInicialOponente = oponente.spd;
+
         while (meuPokemon.vivo() && oponente.vivo()) {
-            System.out.println("\n==================================");
-            System.out.println(meuPokemon.nome + " [HP: " + meuPokemon.hpAtual + "/" + meuPokemon.hpMax + "]");
-            System.out.println(oponente.nome + " [HP: " + oponente.hpAtual + "/" + oponente.hpMax + "]");
-            System.out.println("==================================");
-            System.out.println("ESOLHA UMA AÇÃO: ");
-            System.out.println("[1] ATACAR");
-            System.out.println("[2] USAR ITEM");
-            int acao = sc.nextInt();
-            
-            switch (acao){
+            System.out.println("\n===============================================");
+            System.out.println("                  BATALHA");
+            System.out.println("===============================================");
+            System.out.println(" " + meuPokemon.nomeNaBatalha() + " | HP: "
+                    + meuPokemon.hpAtual + "/" + meuPokemon.hpMax);
+            System.out.println(" " + oponente.nomeNaBatalha() + " | HP: "
+                    + oponente.hpAtual + "/" + oponente.hpMax);
+            System.out.println(" Status: " + meuPokemon.status + " | " + oponente.status);
+            System.out.println("-----------------------------------------------");
+            System.out.println(" [1] Atacar");
+            System.out.println(" [2] Usar item");
+            System.out.println("===============================================");
+            System.out.print(" Sua acao: ");
+
+            final int acao = sc.nextInt();
+
+            switch (acao) {
                 case 1:
-                    if (meuPokemon.spd >= oponente.spd) {
-                        int danoInicial = Math.max(1, meuPokemon.atk - oponente.def);
-                    
-                        boolean desviou = (Math.random() * 100) <= 5;
-                        if (desviou) {
-                        System.out.println(oponente.nome + " desviou.");
-                        } else {
-                            // chance de critico
-                            boolean critico = (Math.random() * 100) <= meuPokemon.chanceDC;
-                            int danoFinal = danoInicial;
-                            if (critico) {
-                                System.out.println("ACERTO CRÍTICO!!!");
-                                // Aumenta o dano baseado na porcentagem do dano critico do pokemon
-                                danoFinal += (danoFinal * meuPokemon.dC / 100); 
-                            }
-                            //Aplica o dano final
-                            oponente.receberDano(danoFinal);
-                            System.out.println(meuPokemon.nome + " acertou causando " + danoFinal + " de dano!");
-                        }
-                        if (oponente.vivo()) {
-                            System.out.println("Turno de " + oponente.nome + "...");
+                    final boolean meuPokemonComeca;
 
-                            int danoOponente = Math.max(1, oponente.atk - meuPokemon.def);
+                    if (meuPokemon.velocidadeEfetiva() > oponente.velocidadeEfetiva()) {
+                        meuPokemonComeca = true;
+                    } else if (meuPokemon.velocidadeEfetiva() < oponente.velocidadeEfetiva()) {
+                        meuPokemonComeca = false;
+                    } else {
+                        meuPokemonComeca = rand.nextBoolean();
+                        System.out.println("Velocidades iguais! Ordem sorteada.");
+                    }
 
-                            boolean meuPokemonDesviou = (Math.random() * 100) <= 5;
-                            if (meuPokemonDesviou) {
-                                System.out.println(meuPokemon.nome + " foi rápido e desviou do ataque!");
-                            } else {
-                                boolean criticoOp = (Math.random() * 100) <= oponente.chanceDC;
-                                int danoFinalOp = danoOponente;
-                                if (criticoOp) {
-                                    System.out.println("ACERTO CRÍTICO DO OPONENTE!!!");
-                                    danoFinalOp += (danoFinalOp * oponente.dC / 100);
-                                }
-                                meuPokemon.receberDano(danoFinalOp);
-                                System.out.println(oponente.nome + "causou" + danoFinalOp + " de dano!");
-                            }
+                    if (meuPokemonComeca) {
+                        System.out.println(meuPokemon.nomeNaBatalha() + " comeca!");
+                        Batalha.atacar(meuPokemon, oponente, escolhaTerreno);
+
+                        if (oponente.vivo() && meuPokemon.vivo()) {
+                            itensUsadosOponente = AcaoOponente.agir(oponente, meuPokemon,
+                                    itensUsadosOponente, spdInicialOponente, superPocaoHp,
+                                    pocaoSpd, curaQueimadura, antidoto, curaParalisia,
+                                    escolhaTerreno);
                         }
                     } else {
-                        System.out.println("Turno de " + oponente.nome + "...");
+                        System.out.println(oponente.nomeNaBatalha() + " comeca!");
+                        itensUsadosOponente = AcaoOponente.agir(oponente, meuPokemon,
+                                itensUsadosOponente, spdInicialOponente, superPocaoHp,
+                                pocaoSpd, curaQueimadura, antidoto, curaParalisia,
+                                escolhaTerreno);
 
-                            int danoOponente = Math.max(1, oponente.atk - meuPokemon.def);
+                        if (meuPokemon.vivo() && oponente.vivo()) {
+                            Batalha.atacar(meuPokemon, oponente, escolhaTerreno);
+                        }
+                    }
 
-                            boolean meuPokemonDesviou = (Math.random() * 100) <= 5;
-                            if (meuPokemonDesviou) {
-                                System.out.println(meuPokemon.nome + " foi rápido e desviou do ataque!");
-                            } else {
-                                boolean criticoOp = (Math.random() * 100) <= oponente.chanceDC;
-                                int danoFinalOp = danoOponente;
-                                if (criticoOp) {
-                                    System.out.println("ACERTO CRÍTICO DO OPONENTE!!!");
-                                    danoFinalOp += (danoFinalOp * oponente.dC / 100);
-                                }
-                                meuPokemon.receberDano(danoFinalOp);
-                                System.out.println(oponente.nome + "causou" + danoFinalOp + " de dano!");
-                            }
+                    RegrasBatalha.curarNoFimDaRodada(meuPokemon, oponente, escolhaTerreno);
+                    break;
+
+                case 2:
+                    if (itensUsadosJogador >= LIMITE_ITENS) {
+                        System.out.println("Voce ja usou 2 itens nesta batalha.");
+                        break;
+                    }
+
+                    System.out.println("\nEscolha um item:");
+                    System.out.println("[1] Pocao de HP (+20)");
+                    System.out.println("[2] Super Pocao de HP (+50)");
+                    System.out.println("[3] Bebida Energetica UCSal (+10 SPD)");
+                    System.out.println("[4] Pomada de Queimadura");
+                    System.out.println("[5] Antidoto");
+                    System.out.println("[6] Desparalisante");
+                    System.out.print("Sua escolha: ");
+
+                    final int escolhaItem = sc.nextInt();
+                    final Item itemEscolhido;
+
+                    switch (escolhaItem) {
+                        case 1:
+                            itemEscolhido = pocaoHp;
+                            break;
+                        case 2:
+                            itemEscolhido = superPocaoHp;
+                            break;
+                        case 3:
+                            itemEscolhido = pocaoSpd;
+                            break;
+                        case 4:
+                            itemEscolhido = curaQueimadura;
+                            break;
+                        case 5:
+                            itemEscolhido = antidoto;
+                            break;
+                        case 6:
+                            itemEscolhido = curaParalisia;
+                            break;
+                        default:
+                            itemEscolhido = null;
+                            System.out.println("Item invalido.");
+                            break;
+                    }
+
+                    if (itemEscolhido != null && itemEscolhido.usar(meuPokemon)) {
+                        itensUsadosJogador++;
+                        EfeitosStatus.fimDoTurno(meuPokemon);
 
                         if (meuPokemon.vivo()) {
-                            int danoInicial = Math.max(1, meuPokemon.atk - oponente.def);
-                    
-                            boolean desviou = (Math.random() * 100) <= 5;
-                            if (desviou) {
-                            System.out.println(oponente.nome + " desviou.");
-                            } else {
-                                // chance de critico
-                                boolean critico = (Math.random() * 100) <= meuPokemon.chanceDC;
-                                int danoFinal = danoInicial;
-                                if (critico) {
-                                    System.out.println("ACERTO CRÍTICO!!!");
-                                    // Aumenta o dano baseado na porcentagem do dano critico do pokemon
-                                    danoFinal += (danoFinal * meuPokemon.dC / 100); 
-                                }
-                                //Aplica o dano final
-                                oponente.receberDano(danoFinal);
-                                System.out.println(meuPokemon.nome + " acertou causando " + danoFinal + " de dano!");
-                            }
+                            itensUsadosOponente = AcaoOponente.agir(oponente, meuPokemon,
+                                    itensUsadosOponente, spdInicialOponente, superPocaoHp,
+                                    pocaoSpd, curaQueimadura, antidoto, curaParalisia,
+                                    escolhaTerreno);
                         }
 
-                    }    
-                        
+                        RegrasBatalha.curarNoFimDaRodada(meuPokemon, oponente, escolhaTerreno);
+                    }
                     break;
-                    
-                case 2:
-                    
-                    break;
+
                 default:
-                    System.out.println("opção inválida");
+                    System.out.println("Opcao invalida.");
+                    break;
             }
-            
-            
-        if (!meuPokemon.vivo()) {
-            System.out.println(meuPokemon.nome + " foi desnorteado! Fim de jogo para você.");
-            break;
-        } else if (!oponente.vivo()) {
-            System.out.println(oponente.nome + " foi desnorteado! Você venceu o Torneio!");
-            break;
+
+            pausar();
         }
+
+        System.out.println("\n===============================================");
+        System.out.println("              FIM DA BATALHA");
+        System.out.println("===============================================");
+
+        if (!meuPokemon.vivo() && !oponente.vivo()) {
+            System.out.println("Os dois Pokesals foram derrotados! Empate.");
+        } else if (!meuPokemon.vivo()) {
+            System.out.println(meuPokemon.nomeNaBatalha() + " foi derrotado!");
+        } else {
+            System.out.println(oponente.nomeNaBatalha() + " foi derrotado! Voce venceu!");
+        }
+
+        sc.close();
+    }
+
+    /** Faz uma pausa para facilitar a leitura da batalha. */
+    private static void pausar() {
+        try {
+            Thread.sleep(1200);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 }

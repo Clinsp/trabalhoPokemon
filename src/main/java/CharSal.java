@@ -1,14 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-/**
- *
- * @author JOAO M
- */
-public class CharSal extends Pokemon{
-    public CharSal(){                                     //chance critica(10%)-dano critico(50% a mais)
-        super("CharSal", "Tipo Elemental", 100, 20, 15, 10, 10, 50);
+/** Pokesal da especie CharSal. */
+public class CharSal extends Pokemon {
+    /** Cria CharSal com os atributos base. */
+    public CharSal() {
+        super("CharSal", "Fogo", 100, 20, 15, 10, 10, 50);
     }
 }

@@ -1,5 +1,12 @@
+import battle.AcaoOponente;
+import battle.Batalha;
+import battle.EfeitosStatus;
+import battle.RegrasBatalha;
+import factory.CriadorPokemon;
 import java.util.Random;
 import java.util.Scanner;
+import models.Item;
+import models.Pokemon;
 
 /** Apresenta os menus e controla os turnos da batalha. */
 public class Main {

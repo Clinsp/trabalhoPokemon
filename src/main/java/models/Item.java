@@ -1,3 +1,5 @@
+package models;
+
 /** Item que recupera HP, aumenta a velocidade ou cura um status. */
 public class Item {
     protected String nome;

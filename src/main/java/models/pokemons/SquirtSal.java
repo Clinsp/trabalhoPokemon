@@ -1,3 +1,7 @@
+package models.pokemons;
+
+import models.Pokemon;
+
 /** Pokesal da especie SquirtSal. */
 public class SquirtSal extends Pokemon {
     /** Cria SquirtSal com os atributos base. */

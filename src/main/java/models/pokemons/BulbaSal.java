@@ -1,3 +1,7 @@
+package models.pokemons;
+
+import models.Pokemon;
+
 /** Pokesal da especie BulbaSal. */
 public class BulbaSal extends Pokemon {
 

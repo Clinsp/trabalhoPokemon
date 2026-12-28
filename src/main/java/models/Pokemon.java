@@ -1,3 +1,5 @@
+package models;
+
 /** Atributos e estado de um Pokesal durante a batalha. */
 public abstract class Pokemon {
     private static final int ATAQUE_QUEIMADO_PERCENTUAL = 75;
@@ -6,29 +8,29 @@ public abstract class Pokemon {
 
     private static final int DIVISOR_SPD_PARALISADO = 2;
 
-    protected String nome;
+    public String nome;
 
-    protected String tipo;
+    public String tipo;
 
-    protected int hpMax;
+    public int hpMax;
 
-    protected int hpAtual;
+    public int hpAtual;
 
-    protected int atk;
+    public int atk;
 
-    protected int def;
+    public int def;
 
-    protected int spd;
+    public int spd;
 
-    protected int chanceDC;
+    public int chanceDC;
 
-    protected int dC;
+    public int dC;
 
-    protected String lado;
+    public String lado;
 
-    protected String status = "NORMAL";
+    public String status = "NORMAL";
 
-    protected int turnosStatus;
+    public int turnosStatus;
 
     /**
      * Cria um Pokesal com seus atributos base.

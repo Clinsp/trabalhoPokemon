@@ -1,3 +1,7 @@
+package models.pokemons;
+
+import models.Pokemon;
+
 /** Pokesal da especie TotoSal. */
 public class TotoSal extends Pokemon {
 

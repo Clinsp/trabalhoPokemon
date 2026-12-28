@@ -1,3 +1,13 @@
+package factory;
+
+import models.Pokemon;
+import models.pokemons.BulbaSal;
+import models.pokemons.CharSal;
+import models.pokemons.ChikoSal;
+import models.pokemons.CyndaSal;
+import models.pokemons.SquirtSal;
+import models.pokemons.TotoSal;
+
 public class CriadorPokemon {
 
     public static Pokemon criar(int escolha) {

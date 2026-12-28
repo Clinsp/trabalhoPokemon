@@ -1,3 +1,7 @@
+package battle;
+
+import models.Pokemon;
+
 /** Aplica queimadura, veneno e paralisia durante a batalha. */
 public class EfeitosStatus {
     private static final double CHANCE_STATUS = 0.10;

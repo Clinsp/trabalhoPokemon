@@ -1,3 +1,7 @@
+package models.pokemons;
+
+import models.Pokemon;
+
 /** Pokesal da especie CyndaSal. */
 public class CyndaSal extends Pokemon {
     /** Cria CyndaSal com os atributos base. */

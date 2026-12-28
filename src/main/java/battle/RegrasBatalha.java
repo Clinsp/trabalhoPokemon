@@ -1,3 +1,7 @@
+package battle;
+
+import models.Pokemon;
+
 /** Calcula a vantagem elemental e os efeitos dos terrenos. */
 public class RegrasBatalha {
     private static final int DANO_MINIMO = 1;

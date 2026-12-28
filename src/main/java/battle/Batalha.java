@@ -1,3 +1,7 @@
+package battle;
+
+import models.Pokemon;
+
 /** Executa um ataque e aplica esquiva e dano critico. */
 public class Batalha {
     private static final int CHANCE_ESQUIVA = 5;

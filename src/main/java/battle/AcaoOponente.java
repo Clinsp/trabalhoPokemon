@@ -1,3 +1,8 @@
+package battle;
+
+import models.Item;
+import models.Pokemon;
+
 /** Escolhe entre atacar e usar um item para o adversario. */
 public class AcaoOponente {
     private static final int LIMITE_ITENS = 2;
